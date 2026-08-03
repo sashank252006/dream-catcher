@@ -1,3 +1,5 @@
+import 'dotenv/config';
+
 import express from 'express';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
@@ -11,11 +13,6 @@ const __dirname = dirname(__filename);
 
 const app = express();
 
-/*
-Challenge:
-  1. Push this code to GitHub.
-  hint.md for git command help.
-*/
 
 if (process.env.NODE_ENV === 'production'){
   app.use(helmet());
@@ -34,6 +31,7 @@ app.use('/api/dreams', dreamsRouter);
 initDatabase().then(() => {
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
+   
   });
 }).catch(error => {
   console.error('Failed to initialize database:', error);
